@@ -176,6 +176,10 @@ gradlew.bat runServer
 
 Trading halls, survival villages, profession setups, and large village builds all depend on villagers staying where they belong and taking the jobs next to them. Easy Vanilla Villagers keeps vanilla routines intact while making movement, job claims, and villager status easier to manage and inspect.
 
+## Changelog
+
+Release history is in [CHANGELOG.md](CHANGELOG.md). The 1.0.0 notes are in [RELEASE_NOTES.md](RELEASE_NOTES.md).
+
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE).
