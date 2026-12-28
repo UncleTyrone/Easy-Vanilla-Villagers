@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 First public release of Easy Vanilla Villagers for Minecraft 26.4.x on Fabric.
 
-This build ports the original Villager AI 1.0.0 feature set to 26.4.1, runs on the server, and keeps vanilla clients able to join. The mod id remains `villagerai`. The display name is Easy Vanilla Villagers.
+This build ports the original Villager AI 1.0.0 feature set to 26.4.1. It runs in solo worlds, LAN worlds, and dedicated servers, and vanilla clients can join a server that has the mod. The mod id remains `villagerai`. The display name is Easy Vanilla Villagers.
 
 ### Added
 
@@ -28,13 +28,14 @@ This build ports the original Villager AI 1.0.0 feature set to 26.4.1, runs on t
 - Daily schedule view with world time, day count, adult routines, and current mod settings.
 - Vanilla dialog overlay for villager stats and the daily schedule, opened with `/evv gui` or sneak-right-click on a villager.
 - Operator toggle for No-Roam AI at permission level 2, with an immediate refresh of loaded villagers.
-- Dedicated server, LAN, and singleplayer support through the integrated or dedicated server.
-- Fabric API requirement on the server only.
+- Solo world, LAN, and dedicated server support through the integrated or dedicated server.
+- Fabric API requirement wherever the mod is installed.
+- Local client install that loads the mod for solo worlds, lists it in Mod Menu, and provides a config screen for solo and LAN worlds.
 
 ### Changed
 
 - Targeted Minecraft 26.4.1, Fabric Loader 0.20.1, Fabric API 0.170.1+26.4.1, and Java 25.
-- Set the mod environment to server so clients can join with a vanilla install.
+- Load on both client and server so solo worlds can run the mod and a local install appears in Mod Menu, while vanilla clients can still join a dedicated server that has the mod.
 - Replaced the client Press V overlay with chat output and vanilla dialogs that work for unmodded clients.
 - Displayed profession names in readable form, such as Farmer, in inspection output.
 - Treated missing config keys as enabled so incomplete `villagerai.json` files keep the default behavior.
@@ -49,14 +50,19 @@ This build ports the original Villager AI 1.0.0 feature set to 26.4.1, runs on t
 - Minecraft: 26.4.x
 - Loader: Fabric
 - Fabric Loader: 0.20.1 or newer
-- Fabric API: required on the server
+- Fabric API: required wherever the mod is installed
 - Java: 25 or newer
-- Environment: server
-- Clients: vanilla clients supported
+- Environment: client and server
+- Solo worlds: supported with a local install
+- LAN worlds: supported
+- Dedicated servers: supported
+- Clients: vanilla clients can join a dedicated server; solo play needs the local install
 - License: MIT
 
 ### Notes
 
 - `/evv toggle-roam` updates `disableRoaming` immediately. Other config edits take effect after a server or world restart.
 - This release is Fabric only.
-- Install `easy-vanilla-villagers-1.0.0.jar` together with Fabric API on the server or singleplayer instance.
+- Solo worlds need `easy-vanilla-villagers-1.0.0.jar` and Fabric API in the local instance `mods` folder.
+- Dedicated servers need the same files on the server. Joining players can use a vanilla client.
+- When installed locally with Mod Menu, the config screen edits settings for solo worlds and LAN worlds hosted on that client.

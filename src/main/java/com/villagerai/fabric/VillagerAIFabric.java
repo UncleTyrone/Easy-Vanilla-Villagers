@@ -43,6 +43,6 @@ public class VillagerAIFabric implements ModInitializer {
 			VillagerGoalPackages.getPlayPackage(0.5F);
 			Constants.LOG.info("{} villager brain packages loaded.", Constants.MOD_NAME);
 		});
-		Constants.LOG.info("{} Fabric initialized successfully! Server-only; vanilla clients can join.", Constants.MOD_NAME);
+		Constants.LOG.info("{} Fabric initialized successfully! Gameplay stays on the server; vanilla clients can join.", Constants.MOD_NAME);
 	}
 }

@@ -3,17 +3,23 @@
 	"id": "villagerai",
 	"version": "${version}",
 	"name": "Easy Vanilla Villagers",
-	"description": "Server-side villager AI: no-roam routines, nearest workstation assignment, inspection commands, and a vanilla dialog overlay. Clients do not need this mod.",
+	"description": "Villager AI for Fabric solo worlds, LAN worlds, and dedicated servers: no-roam routines, nearest workstation assignment, inspection commands, and a vanilla dialog overlay. Solo worlds need the mod in the local instance. Dedicated servers can run it while vanilla clients join.",
 	"authors": [
 		"UncleTyrone"
 	],
 	"contact": {},
 	"license": "MIT",
 	"icon": "assets/villagerai/icon.png",
-	"environment": "server",
+	"environment": "*",
 	"entrypoints": {
 		"main": [
 			"com.villagerai.fabric.VillagerAIFabric"
+		],
+		"client": [
+			"com.villagerai.fabric.VillagerAIFabricClient"
+		],
+		"modmenu": [
+			"com.villagerai.fabric.VillagerAIModMenu"
 		]
 	},
 	"mixins": [
@@ -24,5 +30,8 @@
 		"fabric-api": "*",
 		"minecraft": "~26.4",
 		"java": ">=25"
+	},
+	"suggests": {
+		"modmenu": "*"
 	}
 }

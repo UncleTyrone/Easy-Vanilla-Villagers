@@ -1,8 +1,10 @@
 # Easy Vanilla Villagers
 
-Smarter villager AI and behavior for Minecraft, built to run on the server.
+Smarter villager AI and behavior for Minecraft solo worlds, LAN worlds, and dedicated servers.
 
-Easy Vanilla Villagers improves vanilla villager AI, movement, and workstation management. Villagers stay near their homes and jobs, nearby unemployed villagers claim available workstations, and players can inspect villager details in-game. Vanilla clients can join without installing this mod.
+Easy Vanilla Villagers improves vanilla villager AI, movement, and workstation management. Villagers stay near their homes and jobs, nearby unemployed villagers claim available workstations, and players can inspect villager details in-game.
+
+This mod runs in solo worlds. Install it in the local Fabric instance, then open a singleplayer world. The same jar also runs on LAN hosts and dedicated servers. Vanilla clients can join a server that has the mod. A local client install is required for solo play, and it also adds Mod Menu listing plus a config screen.
 
 Village management stays predictable: villagers keep working, sleeping, and meeting at the bell, while aimless wandering and distant job claims are brought under control.
 
@@ -37,7 +39,7 @@ Assignment scans within 48 blocks. Babies and nitwits cannot take jobs. If a nea
 
 ### Villager Information and AI Inspection
 
-Inspect villagers in real time with chat output or a vanilla dialog overlay. Clients do not need this mod for either view.
+Inspect villagers in real time with chat output or a vanilla dialog overlay. Solo worlds use the local install. Players joining a dedicated server can use these views without installing the mod.
 
 When looking at a villager, you can see:
 
@@ -101,13 +103,17 @@ The mod writes `config/villagerai.json` on first start. All options default to `
 
 Edit the file, then restart the server or world to load most changes. `/evv toggle-roam` updates `disableRoaming` immediately and refreshes loaded villagers.
 
-### Multiplayer and Dedicated Server Support
+If this mod is installed on the client, Mod Menu lists Easy Vanilla Villagers and opens a config screen for the same options. Saving from Mod Menu writes `config/villagerai.json` and applies the new settings to a local singleplayer or LAN world. Dedicated servers keep using the server config file. Mod Menu is optional.
 
-- Works in singleplayer, LAN worlds, and dedicated servers.
-- Villager AI and workstation assignment run on the server.
-- Vanilla clients can join with nothing installed.
-- Inspection uses chat and vanilla dialogs, so players do not need a client overlay mod.
-- Fabric API is required on the server.
+### Solo Worlds, LAN, and Dedicated Servers
+
+- Solo worlds are supported. Put the mod in the local instance `mods` folder and open a singleplayer world.
+- LAN worlds and dedicated servers are supported with the same jar.
+- Villager AI and workstation assignment run on the world host: the integrated server in solo play, or the dedicated server in multiplayer.
+- Vanilla clients can join a dedicated server with nothing installed.
+- In solo play, the local install is what loads the mod. That install also appears in Mod Menu and can be configured there.
+- Inspection uses chat and vanilla dialogs, so joining players do not need a client overlay mod.
+- Fabric API is required wherever the mod is installed.
 
 ## Commands
 
@@ -127,6 +133,18 @@ Sneak-right-click a villager to open that villager's stats dialog.
 
 ## Installation
 
+### Solo worlds
+
+1. Install Minecraft 26.4.1.
+2. Install Fabric Loader 0.20.1 or newer.
+3. Place Fabric API 0.170.1+26.4.1 or a compatible 26.4.x build in the instance `mods/` folder.
+4. Place `easy-vanilla-villagers-1.0.0.jar` in that same `mods/` folder.
+5. Launch the game and open a singleplayer world. The first start generates `config/villagerai.json`.
+
+Solo play uses the integrated server inside the client. The mod must be installed locally for a solo world to load it.
+
+If Mod Menu is also installed, Easy Vanilla Villagers appears in the mods list with a config button. Use that screen to change solo-world settings without editing the JSON file by hand.
+
 ### Dedicated server or LAN host
 
 1. Install Minecraft 26.4.1.
@@ -135,11 +153,7 @@ Sneak-right-click a villager to open that villager's stats dialog.
 4. Place `easy-vanilla-villagers-1.0.0.jar` in `mods/`.
 5. Start the server once to generate `config/villagerai.json`.
 
-Players can connect with a vanilla client or any client that can join the Fabric server. They do not install Easy Vanilla Villagers.
-
-### Singleplayer
-
-Install Fabric Loader, Fabric API, and this mod in the local instance. The integrated server runs the mod. Inspection still uses commands, sneak-right-click, and vanilla dialogs.
+Players can connect with a vanilla client or any client that can join the Fabric server. They do not need Easy Vanilla Villagers.
 
 ## Compatibility
 
@@ -148,10 +162,13 @@ Install Fabric Loader, Fabric API, and this mod in the local instance. The integ
 | Minecraft | 26.4.x (`~26.4`) |
 | Loader | Fabric |
 | Fabric Loader | 0.20.1+ |
-| Fabric API | Required on the server |
+| Fabric API | Required wherever the mod is installed |
 | Java | 25+ |
-| Environment | Server only |
-| Clients | Vanilla clients supported |
+| Environment | Client and server |
+| Solo worlds | Supported; install the mod in the local instance |
+| LAN worlds | Supported |
+| Dedicated servers | Supported |
+| Clients | Vanilla clients can join a dedicated server; solo play needs the local install |
 | Mod ID | `villagerai` |
 | Version | 1.0.0 |
 | License | MIT |
@@ -165,6 +182,12 @@ gradlew.bat build
 ```
 
 The mod JAR is written to `build/libs/easy-vanilla-villagers-1.0.0.jar`.
+
+To launch a local client for solo-world testing:
+
+```bat
+gradlew.bat runClient
+```
 
 To launch a local dedicated server for testing:
 

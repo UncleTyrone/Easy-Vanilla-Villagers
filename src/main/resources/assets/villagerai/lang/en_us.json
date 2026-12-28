@@ -1,3 +1,12 @@
 {
-	"mod.villagerai.name": "Easy Vanilla Villagers"
+	"mod.villagerai.name": "Easy Vanilla Villagers",
+	"villagerai.config.title": "Easy Vanilla Villagers",
+	"villagerai.config.scope.local": "These settings apply to solo worlds and LAN worlds hosted on this install.",
+	"villagerai.config.scope.remote": "This server uses its own config. Changes here apply to local worlds you host.",
+	"villagerai.config.disableRoaming": "No-Roam AI",
+	"villagerai.config.disableWorkRoaming": "Restrict Work Roaming",
+	"villagerai.config.disableBellRoaming": "Restrict Bell Roaming",
+	"villagerai.config.disableRestRoaming": "Restrict Rest Roaming",
+	"villagerai.config.disableBabyRoaming": "Restrict Baby Roaming",
+	"villagerai.config.assignNearestVillager": "Nearest Workstation Assignment"
 }
